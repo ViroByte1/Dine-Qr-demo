@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import {
   ArrowRight,
@@ -63,6 +63,21 @@ const PORTALS = [
   },
 ];
 
+// The hero phone shows the guest page at a real phone width (390px), scaled down to fit
+// the 280×590 screen, so text lays out like on a phone instead of wrapping word by word.
+const PHONE_SCREEN = { w: 280, h: 590 };
+const PHONE_VIEWPORT = 390;
+const PHONE_SCALE = PHONE_SCREEN.w / PHONE_VIEWPORT;
+
+// Same-origin iframe: hide its desktop scrollbar so the mockup looks like a phone (still scrolls).
+function hidePhoneScrollbar(e: SyntheticEvent<HTMLIFrameElement>) {
+  const doc = e.currentTarget.contentDocument;
+  if (!doc) return;
+  const style = doc.createElement("style");
+  style.textContent = "html,body{scrollbar-width:none}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}";
+  doc.head.appendChild(style);
+}
+
 export default function Hub() {
   const [origin, setOrigin] = useState("");
   const [live, setLive] = useState(true);
@@ -109,7 +124,7 @@ export default function Hub() {
               <span className="block text-orange-600">See a full restaurant run on DineQR.</span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-slate-600">
-              This is a working copy of DineQR with a sample 3-branch restaurant. Guests place orders automatically
+              Guests place orders automatically
               every ~40 seconds, so the kitchen rings and sales move while you watch. Jump into any role below.
               Nothing you do here affects a real restaurant.
             </p>
@@ -147,7 +162,21 @@ export default function Hub() {
           {/* Phone + QR */}
           <div className="flex flex-col items-center gap-5 sm:flex-row sm:items-end sm:justify-center">
             <div className="hidden overflow-hidden rounded-[2.6rem] border-[10px] border-slate-900 bg-slate-900 shadow-2xl sm:block" style={{ width: 300, height: 610 }}>
-              {origin && <iframe title="Guest menu" src={DEMO_GUEST_PATH} className="h-full w-full rounded-[1.9rem] bg-white" />}
+              <div className="h-full w-full overflow-hidden rounded-[1.9rem] bg-white">
+                {origin && (
+                  <iframe
+                    title="Guest menu"
+                    src={DEMO_GUEST_PATH}
+                    onLoad={hidePhoneScrollbar}
+                    className="origin-top-left border-0 bg-white"
+                    style={{
+                      width: PHONE_VIEWPORT,
+                      height: PHONE_SCREEN.h / PHONE_SCALE,
+                      transform: `scale(${PHONE_SCALE})`,
+                    }}
+                  />
+                )}
+              </div>
             </div>
             <div className="hidden w-56 rounded-3xl bg-white p-5 text-center shadow-xl ring-1 ring-slate-200 sm:block">
               <p className="text-xs font-bold uppercase tracking-wider text-slate-500">Table 3 · Dubai Marina</p>
