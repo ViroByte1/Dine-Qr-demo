@@ -37,7 +37,7 @@ npm run dev        # http://localhost:3000
 | Variable | Example | Effect |
 |---|---|---|
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `contact@virobyte.com` (default) | Email button on the hub and footer |
-| `WHATSAPP_NUMBER` | digits, international format | Number behind the "WhatsApp us" button. Kept server-side: the site links to `/whatsapp`, which redirects, so the number is never shown on the page or in its code. Defaults to Virobyte's number. |
+| `WHATSAPP_NUMBER` | digits, international format | Number behind the "WhatsApp us" button. Kept server-side: the site links to `/whatsapp`, which redirects, so the number is never shown on the page or in its code. Not stored in the code: set it here (and in `.env.local` locally). If it is missing, the button opens an email instead. |
 | `NEXT_PUBLIC_CONTACT_URL` | `https://forms.gle/...` | Shows a "Book a free pilot" button |
 | `NEXT_PUBLIC_SITE_URL` | `https://demo.virobyte.com` | Correct link previews if you use a custom domain |
 

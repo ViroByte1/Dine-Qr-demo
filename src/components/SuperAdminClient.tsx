@@ -1543,7 +1543,7 @@ export default function SuperAdminClient({
                   type="email"
                   value={ownerEmail}
                   onChange={(e) => setOwnerEmail(e.target.value)}
-                  placeholder="owner@restaurant.pk"
+                  placeholder="owner@restaurant.com"
                   className="ui-input ui-input-purple bg-white"
                 />
               </div>
@@ -2161,7 +2161,7 @@ export default function SuperAdminClient({
               type="email"
               value={adminEmail}
               onChange={(e) => setAdminEmail(e.target.value)}
-              placeholder="admin@dineqr.pk"
+              placeholder="admin@dineqr.com"
               className="ui-input ui-input-purple"
             />
           </div>

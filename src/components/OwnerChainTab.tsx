@@ -968,7 +968,7 @@ export default function OwnerChainTab({
               type="email"
               value={sEmail}
               onChange={(e) => setSEmail(e.target.value)}
-              placeholder="staff@restaurant.pk"
+              placeholder="staff@restaurant.com"
               className="ui-input"
             />
           </div>
